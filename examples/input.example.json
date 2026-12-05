@@ -1,0 +1,40 @@
+{
+  "relation": "orders.events",
+  "method": "mixed",
+  "sampleCount": 40,
+  "version": "v2026-12-06",
+  "histogram": { "binCount": 5 },
+  "strata": [
+    { "stratumId": "hot", "size": 200, "pageSize": 20 }
+  ],
+  "options": {
+    "confidence": 0.95,
+    "relativeError": 0.05,
+    "tolerance": { "duplicateRate": 0.05, "histogram": 0.1, "skew": 0.5 }
+  },
+  "samples": [
+    {
+      "replicaId": "r1",
+      "stratumId": "hot",
+      "method": "reservoir",
+      "seed": 101,
+      "sampleCount": 2,
+      "rows": [
+        { "key": "hot-1", "value": 12.4, "pageId": "hot-page-0" },
+        { "key": "hot-21", "value": 98.1, "pageId": "hot-page-1" }
+      ]
+    },
+    {
+      "replicaId": "r2",
+      "stratumId": "hot",
+      "method": "block",
+      "seed": 202,
+      "blockSize": 20,
+      "sampleCount": 20,
+      "rows": [
+        { "key": "hot-20", "value": 24.1, "pageId": "hot-page-1" },
+        { "key": "hot-21", "value": 98.1, "pageId": "hot-page-1" }
+      ]
+    }
+  ]
+}
